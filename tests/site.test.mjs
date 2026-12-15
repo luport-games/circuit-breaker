@@ -64,20 +64,33 @@ test('every page carries a visible WIP label', () => {
   }
 });
 
-test('game data: single fill-in place with approved tagline and no stills', () => {
+test('game data: single fill-in place with approved tagline and three real captures', () => {
   const src = readFileSync(join(root, 'src/data/game.ts'), 'utf8');
   assert.match(src, /tagline[^=]*=\s*\{\s*en:\s*'Top-down roguelite shooter\./);
-  assert.match(src, /stills[^=]*=\s*\[\s*\]/);
+  assert.equal((src.match(/file: 'intranet-[a-z]+\.webp'/g) || []).length, 3);
   assert.match(src, /newsletterAction[^=]*=\s*null/);
 });
 
-test('exactly the approved tagline, no images while stills are empty', () => {
+test('home: tagline once, about, build list, three captures with alt text and size', () => {
   for (const f of ['index.html', 'de/index.html']) {
     const html = read('dist', f);
-    assert.ok(!/<img\b/i.test(html), `${f} has an image`);
-    assert.ok(!/<figure/i.test(html), `${f} has a figure`);
     assert.equal((html.match(/class="lede"/g) || []).length, 1, `${f} must render the tagline once`);
+    const imgs = html.match(/<img\b[^>]*>/g) || [];
+    assert.equal(imgs.length, 3, `${f} images`);
+    for (const img of imgs) {
+      assert.match(img, /alt="[^"]{20,}"/, `${f} alt text`);
+      assert.match(img, /width="1600"/);
+      assert.match(img, /height="900"/);
+      const src = img.match(/src="[^"]*\/media\/([^"]+)"/)[1];
+      assert.ok(exists('public/media', src) || existsSync(join(root, 'public/media', src)), `${src} missing`);
+    }
+    assert.equal((html.match(/<li>/g) || []).length >= 6, true, `${f} build list`);
   }
+  const en = text(read('dist', 'index.html'));
+  const de = text(read('dist', 'de/index.html'));
+  assert.ok(en.includes('What is in the build') && en.includes('Skill trees for reactor, weapons, defence and drive'));
+  assert.ok(de.includes('Das steckt im Build') && de.includes('Fähigkeitsbäume für Reaktor, Waffen, Verteidigung und Antrieb'));
+  assert.ok(en.includes('All captures are from the current build.') && de.includes('Alle Aufnahmen stammen aus dem aktuellen Build.'));
 });
 
 // ---------- content rules ----------

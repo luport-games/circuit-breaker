@@ -1,13 +1,31 @@
 import type { Lang } from '@luport/site-kit/i18n';
 
-/** Page copy. Early prototype: no platform, price, release or date statements. */
+/**
+ * Page copy. Only claims the progress plan marks as implemented (spiele/circuit-breaker/kampagne.md §3, proof points).
+ * No platform, store, price, release or date statements; no numbers of missions or bosses; no story spoilers.
+ */
 export const copy = {
   en: {
     title: 'Circuit Breaker - Overload',
     description: 'Top-down roguelite shooter. One energy pool for weapons, shield and drive – spend it wisely. Work in progress.',
     placeholder: 'Circuit Breaker - Overload: an early prototype. More soon.',
     wip: 'Work in progress',
-    stillsTitle: 'From the prototype',
+    aboutTitle: 'The game',
+    about: [
+      'You fly a combat drone through neon arenas. Enemy drones, turrets and mines close in. Anchor to hold your ground, or break away and reposition. Shield and anchor run on the same energy, so every move is a trade.',
+      'Between fights you shape the drone in the skill trees. Then pick a route: missions and gates differ from run to run, and bosses test your build.',
+    ],
+    pointsTitle: 'What is in the build',
+    points: [
+      'Combat against enemy drones, turrets and mines',
+      'Shield and anchor tied into one energy supply',
+      'Skill trees for reactor, weapons, defence and drive',
+      'Randomised routes of missions and gates',
+      'Boss fights',
+      'Interface in English and German',
+    ],
+    stillsTitle: 'From the game',
+    captureNote: 'All captures are from the current build. Work in progress.',
     devlogTitle: 'Devlog',
     devlogText: 'Short notes from the making of the game.',
     devlogLink: 'Read the devlog',
@@ -28,7 +46,22 @@ export const copy = {
     description: 'Top-down-Roguelite-Shooter. Ein Energievorrat für Waffen, Schild und Antrieb – teil ihn klug ein. In Arbeit.',
     placeholder: 'Circuit Breaker - Overload: ein früher Prototyp. Mehr folgt bald.',
     wip: 'In Arbeit',
-    stillsTitle: 'Aus dem Prototyp',
+    aboutTitle: 'Das Spiel',
+    about: [
+      'Du fliegst eine Kampfdrohne durch Neon-Arenen. Gegnerdrohnen, Geschütztürme und Minen rücken an. Setz den Anker und halt die Stellung, oder reiß dich los und wechsle die Position. Schild und Anker hängen an derselben Energie, jeder Zug ist ein Tausch.',
+      'Zwischen den Kämpfen baust du die Drohne in den Fähigkeitsbäumen aus. Dann wählst du eine Route: Missionen und Tore wechseln von Run zu Run, und Bosse prüfen deinen Build.',
+    ],
+    pointsTitle: 'Das steckt im Build',
+    points: [
+      'Kampf gegen Gegnerdrohnen, Geschütztürme und Minen',
+      'Schild und Anker an einem Energievorrat',
+      'Fähigkeitsbäume für Reaktor, Waffen, Verteidigung und Antrieb',
+      'Zufällige Routen aus Missionen und Toren',
+      'Boss-Kämpfe',
+      'Oberfläche auf Englisch und Deutsch',
+    ],
+    stillsTitle: 'Aus dem Spiel',
+    captureNote: 'Alle Aufnahmen stammen aus dem aktuellen Build. In Arbeit.',
     devlogTitle: 'Devlog',
     devlogText: 'Kurze Notizen aus der Entstehung des Spiels.',
     devlogLink: 'Zum Devlog',

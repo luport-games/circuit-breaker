@@ -13,4 +13,6 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
 .posts a{font-family:var(--font-heading);font-size:1.15rem}
 .cover{width:100%;height:auto;border-radius:2px}
 .post-body{max-width:40rem}
+.points{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.points li{border:1px solid #19e6ff66;border-left:4px solid #ff2bd6;padding:.55rem .85rem;border-radius:2px;background:rgba(25,230,255,.05);font-family:var(--font-heading)}
 `;

@@ -22,15 +22,24 @@ const line = tagline[lang];
   <p><span class="wip">{t.wip}</span></p>
   {line ? <p class="lede">{line}</p> : <p>{t.placeholder}</p>}
 
+  <h2>{t.aboutTitle}</h2>
+  {t.about.map((p) => <p>{p}</p>)}
+
+  <h2>{t.pointsTitle}</h2>
+  <ul class="points">
+    {t.points.map((p) => <li>{p}</li>)}
+  </ul>
+
   {stills.length > 0 && (
     <>
       <h2>{t.stillsTitle}</h2>
-      {stills.map((s) => (
+      {stills.map((s, i) => (
         <figure>
-          <img src={media(s.file)} width={s.width} height={s.height} alt={s.alt[lang]} loading="lazy" />
+          <img src={media(s.file)} width={s.width} height={s.height} alt={s.alt[lang]} loading={i === 0 ? 'eager' : 'lazy'} />
           <figcaption>{s.caption[lang]}</figcaption>
         </figure>
       ))}
+      <p class="meta">{t.captureNote}</p>
     </>
   )}
 
