@@ -3,7 +3,7 @@
  * Stills: real captures of the current build only (provenance in luport-games-marketing/marketing/medien/circuit-breaker/).
  * The site always shows a "Work in progress" label.
  */
-export const gameName = 'Circuit Breaker - Overload';
+export const gameName = 'Circuit Breaker – Overload';
 
 /** Core sentence per language. null = not approved yet; the home page then shows the neutral placeholder (copy.ts). */
 export const tagline: { en: string | null; de: string | null } = {

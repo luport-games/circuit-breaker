@@ -17,7 +17,7 @@ const day = post.data.date.toISOString().slice(0, 10);
 const cover = post.data.cover ? withBase(base, `/media/devlog/${post.slug}/${post.data.cover}`) : null;
 const altPath = lang === 'en' ? `/de/devlog/${post.slug}/` : `/devlog/${post.slug}/`;
 ---
-<Base lang={lang} title={`${post.data.title} – Circuit Breaker - Overload`} description={post.data.summary}
+<Base lang={lang} title={`${post.data.title} – Circuit Breaker – Overload`} description={post.data.summary}
   altPath={altPath} theme={theme}>
   <style slot="head" set:html={siteCss}></style>
   <p><a href={withBase(base, langPath(lang, '/devlog/'))}>{t.devlogHeading}</a> <span class="wip">{t.wip}</span></p>

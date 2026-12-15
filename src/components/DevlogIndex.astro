@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL;
 const posts = getPosts(await getCollection('devlog'), lang);
 const day = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<Base lang={lang} title={`${t.devlogHeading} – Circuit Breaker - Overload`} description={t.devlogIntro}
+<Base lang={lang} title={`${t.devlogHeading} – Circuit Breaker – Overload`} description={t.devlogIntro}
   altPath={lang === 'en' ? '/de/devlog/' : '/devlog/'} theme={theme}>
   <style slot="head" set:html={siteCss}></style>
   <p><a href={withBase(base, langPath(lang, '/'))}>{t.backHome}</a></p>

@@ -1,4 +1,4 @@
-# Circuit Breaker - Overload: Webseite
+# Circuit Breaker – Overload: Webseite
 
 Astro-Seite (EN unter `/`, DE unter `/de/`) für `https://games.luport.de/circuit-breaker/`, gebaut auf `@luport/site-kit` (lokal `file:../luport-site-kit`).
 

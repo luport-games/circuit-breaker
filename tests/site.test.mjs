@@ -37,7 +37,7 @@ before(() => {
 });
 
 // ---------- WIP scaffold (controller ruling R4) ----------
-test('home pages: approved core sentence, title "Circuit Breaker - Overload", visible WIP label', () => {
+test('home pages: approved core sentence, title "Circuit Breaker – Overload", visible WIP label', () => {
   const en = read('dist', 'index.html');
   const de = read('dist', 'de/index.html');
   assert.ok(text(en).includes('Top-down roguelite shooter. One energy pool for weapons, shield and drive – spend it wisely.'));
@@ -45,8 +45,8 @@ test('home pages: approved core sentence, title "Circuit Breaker - Overload", vi
   assert.ok(!/early prototype|früher Prototyp/.test(text(en) + text(de)), 'placeholder must not show once the sentence is set');
   assert.match(en, /<meta name="description" content="Top-down roguelite shooter\./);
   assert.match(de, /<meta name="description" content="Top-down-Roguelite-Shooter\./);
-  assert.match(en, /<title>Circuit Breaker - Overload<\/title>/);
-  assert.match(de, /<title>Circuit Breaker - Overload<\/title>/);
+  assert.match(en, /<title>Circuit Breaker – Overload<\/title>/);
+  assert.match(de, /<title>Circuit Breaker – Overload<\/title>/);
   assert.match(text(en), /Work in progress/);
   assert.match(text(de), /In Arbeit/);
 });
