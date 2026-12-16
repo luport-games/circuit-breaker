@@ -94,6 +94,25 @@ test('home: tagline once, about, build list, three captures with alt text and si
 });
 
 // ---------- content rules ----------
+test('home: no mission or boss counts, no story spoiler names', () => {
+  for (const f of ['index.html', 'de/index.html']) {
+    const t = text(read('dist', f));
+    assert.ok(!/\d+\s*(missions?|Missionen|bosses|Bosse|boss)/i.test(t), `${f} counts`);
+    assert.ok(!/LEECH|Subnet|Kernel/i.test(t), `${f} spoiler names`);
+  }
+});
+
+test('visible text has no platform, price or release statement', () => {
+  for (const d of ['dist', 'dist-fixture']) {
+    for (const h of htmlFiles(d)) {
+      const t = text(readFileSync(h, 'utf8'));
+      for (const re of [/Steam/, /PlayStation/, /Xbox/, /Switch/, /€/, /\$/, /release/i, /2027/]) {
+        assert.ok(!re.test(t), `${relative(root, h)} contains ${re}`);
+      }
+    }
+  }
+});
+
 test('no wishlist link, no store or platform link', () => {
   for (const h of htmlFiles('dist')) {
     const html = readFileSync(h, 'utf8');
